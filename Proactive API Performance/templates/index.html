@@ -1,0 +1,223 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Performance Analyzer Using ML</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">Proactive API Performance Analyzer Using Machine Learning</h3>
+      <a class="btn btn-primary" href="/dashboard">Open Dashboard</a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Abstract</h5>
+          <p>Modern applications rely heavily on APIs across services, microservices, mobile apps, and cloud platforms. Performance issues such as latency spikes, request failures, and throughput bottlenecks degrade user experience and impact business operations.</p>
+          <p>Proactive API Performance Analyzer Using Machine Learning predicts performance issues before they occur by analyzing historical logs and real-time metrics. The system identifies patterns and anomalies using ML models and provides dashboards and actionable insights to help developers and DevOps teams proactively manage API performance, reduce downtime, and improve reliability.</p>
+        </div></div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Technology Used</h5>
+          <ul class="mb-0">
+            <li>Python, Flask</li>
+            <li>scikit-learn (Linear Regression, IsolationForest)</li>
+            <li>SQLite (primary), optional MongoDB/MySQL</li>
+            <li>Chart.js, Bootstrap</li>
+            <li>Requests for public API sampling</li>
+            <li>Pandas, NumPy (optional extensions)</li>
+            <li>TensorFlow (optional)</li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Frontend</h5>
+          <p>Bootstrap UI with Chart.js line chart.
+            <br>Pages: `index.html`, `dashboard.html`, `upload.html`.
+            <br>Dashboard provides source filtering, log generation, public sampling, prediction, anomaly detection, and CSV download.</p>
+        </div></div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Backend</h5>
+          <p>Flask routes for dashboard, logs, CSV upload/download, sample generation, prediction, anomaly detection, and a test API endpoint. Data is stored in SQLite with fields: timestamp, response_time, status_code, hour, minute, source, endpoint.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Framework & Libraries</h5>
+          <ul class="mb-0">
+            <li>Flask</li>
+            <li>scikit-learn (LinearRegression, IsolationForest)</li>
+            <li>StandardScaler for normalization</li>
+            <li>Requests for external APIs</li>
+            <li>Chart.js for visualization</li>
+            <li>Bootstrap for styling</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Database</h5>
+          <p>SQLite file `api_logs.sqlite`. Table `logs` stores API entries. Schema managed in `database.py` with automatic migration for `source` and `endpoint`.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Existing System</h5>
+          <ul>
+            <li>APIs monitored after degradation occurs</li>
+            <li>Manual detection of performance issues</li>
+            <li>Alerts often generated only after failure</li>
+            <li>No real-time prediction of performance drop</li>
+            <li>Hidden anomalies not detected (e.g., sudden latency spikes)</li>
+            <li>Lack of automated optimization suggestions</li>
+          </ul>
+          <p><strong>Limitations:</strong> Reactive, high downtime, poor user experience, no ML-based intelligence.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Proposed System</h5>
+          <p>ML-powered prediction and anomaly detection to monitor and forecast API performance issues.</p>
+          <ul>
+            <li>Real-time API performance monitoring</li>
+            <li>Predicts latency before it increases</li>
+            <li>Alerts developers of potential failures</li>
+            <li>Detects anomalies using ML</li>
+            <li>Performance visualization dashboard</li>
+            <li>Flask-based backend with REST endpoints</li>
+            <li>Automatic optimization suggestions</li>
+          </ul>
+          <p><strong>Advantages:</strong> Prevents downtime, improves reliability, saves debugging time, provides data-driven analytics, works with microservices.</p>
+        </div></div>
+      </div>
+
+      <div class="col-md-12">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Architecture</h5>
+          <p>Data flows from log collection (upload, generator, public sampling, simulator, test API) to preprocessing (timestamp to hour/minute, null removal, normalization). ML predicts next response time and detects anomalies. Results are visualized in the dashboard, with data persisted in SQLite.</p>
+          <div class="row g-3">
+            <div class="col-md-4 text-center">
+              <img src="/static/assets/API_Diagrams.png" class="img-fluid" alt="API Diagram">
+              <div class="form-text">API Diagram</div>
+            </div>
+            <div class="col-md-4 text-center">
+              <img src="/static/assets/DFD.png" class="img-fluid" alt="DFD Diagram">
+              <div class="form-text">DFD</div>
+            </div>
+            <div class="col-md-4 text-center">
+              <img src="/static/assets/ER_Diagrams.png" class="img-fluid" alt="ER Diagram">
+              <div class="form-text">ER Diagram</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Machine Learning Model</h5>
+          <p>Linear Regression uses hour/minute features with normalized response times to estimate next-minute latency. IsolationForest flags anomalies using learned distributions of response times. See `model_train.py` for implementation.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Results & Evaluation</h5>
+          <p>Dashboard shows real-time charts, predicted latency, and anomaly flags. Evaluate model quality by comparing predictions to recent observed latencies and inspecting anomaly scores. Export data via CSV for further analysis.</p>
+        </div></div>
+      </div>
+
+      <div class="col-12">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Modules Implemented</h5>
+          <div class="row">
+            <div class="col-md-6">
+              <h6>1) API Log Upload Module</h6>
+              <p>Uploads CSV logs and records test requests into SQLite. Supports optional `endpoint` column and infers `source` from host. UI provided by the Upload page; backend at `/upload`.</p>
+            </div>
+            <div class="col-md-6">
+              <h6>2) Data Preprocessing Module</h6>
+              <p>Parses timestamps to hour/minute, removes nulls, and normalizes response times for training using standard scaling.</p>
+            </div>
+            <div class="col-md-6">
+              <h6>3) API Performance Metrics Module</h6>
+              <p>Tracks `response_time` and `status_code`. Provides `/logs` for JSON access and `/download_logs` for CSV export. Dashboard renders a Chart.js line chart and supports source filtering.</p>
+            </div>
+            <div class="col-md-6">
+              <h6>4) ML Prediction Module (Latency Prediction)</h6>
+              <p>Predicts next-minute latency using Linear Regression over hour/minute features. Accessible via `/predict` and scoped by `?source=`.</p>
+            </div>
+            <div class="col-md-6">
+              <h6>5) Anomaly Detection Module</h6>
+              <p>Detects outliers in response times with IsolationForest. Returns anomaly flag and score via `/anomaly`, filterable by `?source=`.</p>
+            </div>
+            <div class="col-md-6">
+              <h6>6) Dashboard & Visualization Module</h6>
+              <p>Interactive dashboard with chart, prediction, anomaly status, log generation, simulator for N entries, public API sampling, CSV download, and source selection.</p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Methodology</h5>
+          <ol class="mb-0">
+            <li>Data Collection</li>
+            <li>Data Preprocessing</li>
+            <li>Machine Learning Model
+              <ul>
+                <li>Predictive Model (Regression)</li>
+                <li>Anomaly Detection Model</li>
+              </ul>
+            </li>
+            <li>Flask Backend</li>
+            <li>Visualization</li>
+          </ol>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card"><div class="card-body">
+          <h5 class="card-title">Hardware & Software Requirements</h5>
+          <div class="row">
+            <div class="col-12">
+              <strong>Hardware</strong>
+              <ul>
+                <li>Processor: Intel i5 or above</li>
+                <li>RAM: 8 GB minimum</li>
+                <li>Storage: 256 GB SSD</li>
+              </ul>
+            </div>
+            <div class="col-12">
+              <strong>Software</strong>
+              <ul>
+                <li>OS: Windows / Linux / macOS</li>
+                <li>Language: Python 3.10+</li>
+                <li>Frameworks: Flask, scikit-learn; optional Pandas, NumPy</li>
+                <li>ML Tools: scikit-learn; TensorFlow (optional)</li>
+                <li>Database: SQLite (primary), optional MongoDB / MySQL</li>
+                <li>Frontend: HTML, CSS, JS, Bootstrap, Chart.js</li>
+                <li>IDE: VS Code / PyCharm</li>
+              </ul>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <a class="btn btn-success" href="/dashboard">Go to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>
